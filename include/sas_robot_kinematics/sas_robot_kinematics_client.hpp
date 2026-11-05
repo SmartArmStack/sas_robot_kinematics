@@ -45,7 +45,7 @@ namespace sas
  * client tracks the most recently received pose and reference frame and
  * exposes simple accessors to retrieve them.
  */
-class RobotKinematicsClient: private sas::Object
+class RobotKinematicsClient : private sas::Object
 {
 private:
     std::shared_ptr<rclcpp::Node> node_;
@@ -63,13 +63,14 @@ private:
 
     void _callback_pose(const geometry_msgs::msg::PoseStamped& msg);
     void _callback_reference_frame(const geometry_msgs::msg::PoseStamped& msg);
-public:
-    RobotKinematicsClient()=delete;
-    RobotKinematicsClient(const RobotKinematicsClient&)=delete;
 
-//#ifdef IS_SAS_PYTHON_BUILD
-//    RobotKinematicsInterface(const std::string& topic_prefix);
-//#endif
+public:
+    RobotKinematicsClient() = delete;
+    RobotKinematicsClient(const RobotKinematicsClient&) = delete;
+
+    //#ifdef IS_SAS_PYTHON_BUILD
+    //    RobotKinematicsInterface(const std::string& topic_prefix);
+    //#endif
     /**
      * @brief Construct a RobotKinematicsClient.
      *
@@ -78,7 +79,7 @@ public:
      * @param topic_prefix Topic name prefix used for subscriptions and
      *                     publications.
      */
-    RobotKinematicsClient(const std::shared_ptr<rclcpp::Node> &node, const std::string& topic_prefix);
+    RobotKinematicsClient(const std::shared_ptr<rclcpp::Node>& node, const std::string& topic_prefix);
 
     /**
      * @brief Check whether the client is enabled (subscribers/publishers active).
@@ -111,4 +112,4 @@ public:
      */
     void send_desired_interpolator_speed(const double& interpolator_speed) const;
 };
-}
+}  // namespace sas

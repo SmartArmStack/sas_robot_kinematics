@@ -44,7 +44,7 @@ namespace sas
  * desired poses and desired interpolator speeds. The server stores the most
  * recently received desired values and exposes accessors for them.
  */
-class RobotKinematicsServer: private sas::Object
+class RobotKinematicsServer : private sas::Object
 {
 protected:
     std::shared_ptr<rclcpp::Node> node_;
@@ -62,9 +62,10 @@ protected:
 
     void _callback_desired_pose(const geometry_msgs::msg::PoseStamped& msg);
     void _callback_desired_interpolator_speed(const sas_msgs::msg::Float64& msg);
+
 public:
-    RobotKinematicsServer()=delete;
-    RobotKinematicsServer(const RobotKinematicsServer&)=delete;
+    RobotKinematicsServer() = delete;
+    RobotKinematicsServer(const RobotKinematicsServer&) = delete;
 
 #ifdef IS_SAS_PYTHON_BUILD
     RobotKinematicsServer(const std::string& topic_prefix);
@@ -109,7 +110,6 @@ public:
      * @param reference_frame Reference frame to publish (as DQ).
      */
     void send_reference_frame(const DQ& reference_frame) const;
-
 };
 
-}
+}  // namespace sas

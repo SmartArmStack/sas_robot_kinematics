@@ -34,22 +34,21 @@ namespace py = pybind11;
 using RKC = sas::RobotKinematicsClient;
 using RKS = sas::RobotKinematicsServer;
 
-PYBIND11_MODULE(_sas_robot_kinematics, m) {
-
+PYBIND11_MODULE(_sas_robot_kinematics, m)
+{
     py::class_<RKC>(m, "RobotKinematicsClient")
-            .def(py::init<const std::shared_ptr<rclcpp::Node>&,const std::string&>())
-            .def("is_enabled",&RKC::is_enabled)
-            .def("get_pose",&RKC::get_pose)
-            .def("get_reference_frame",&RKC::get_reference_frame)
-            .def("send_desired_pose",&RKC::send_desired_pose)
-            .def("send_desired_interpolator_speed",&RKC::send_desired_interpolator_speed);
+        .def(py::init<const std::shared_ptr<rclcpp::Node>&, const std::string&>())
+        .def("is_enabled", &RKC::is_enabled)
+        .def("get_pose", &RKC::get_pose)
+        .def("get_reference_frame", &RKC::get_reference_frame)
+        .def("send_desired_pose", &RKC::send_desired_pose)
+        .def("send_desired_interpolator_speed", &RKC::send_desired_interpolator_speed);
 
     py::class_<RKS>(m, "RobotKinematicsServer")
-            .def(py::init<const std::shared_ptr<rclcpp::Node>&,const std::string&>())
-            .def("get_desired_pose",&RKS::get_desired_pose)
-            .def("get_desired_interpolator_speed",&RKS::get_desired_interpolator_speed)
-            .def("is_enabled",&RKS::is_enabled)
-            .def("send_pose",&RKS::send_pose)
-            .def("send_reference_frame",&RKS::send_reference_frame);
-
+        .def(py::init<const std::shared_ptr<rclcpp::Node>&, const std::string&>())
+        .def("get_desired_pose", &RKS::get_desired_pose)
+        .def("get_desired_interpolator_speed", &RKS::get_desired_interpolator_speed)
+        .def("is_enabled", &RKS::is_enabled)
+        .def("send_pose", &RKS::send_pose)
+        .def("send_reference_frame", &RKS::send_reference_frame);
 }
