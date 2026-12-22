@@ -93,7 +93,7 @@ DQ RobotKinematicsClient::get_pose() const
     }
     else
     {
-        throw std::runtime_error("::Trying to get_desired_pose of an unitialized " + get_class_name());
+        throw std::runtime_error("::Trying to get_pose of an unitialized " + get_class_name());
     }
 }
 

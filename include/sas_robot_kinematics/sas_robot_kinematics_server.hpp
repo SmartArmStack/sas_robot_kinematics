@@ -89,7 +89,7 @@ public:
 
     /**
      * @brief Get the most recently received desired interpolator speed.
-     * @return Desired interpolator speed as a double.
+     * @return Desired interpolator speed as a double, or 0 while none has been received.
      */
     double get_desired_interpolator_speed() const;
 

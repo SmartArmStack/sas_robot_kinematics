@@ -48,7 +48,12 @@ void RobotKinematicsServer::_callback_desired_interpolator_speed(const sas_msgs:
 //#endif
 
 RobotKinematicsServer::RobotKinematicsServer(const std::shared_ptr<rclcpp::Node>& node, const std::string& topic_prefix)
-    : sas::Object("RobotKinematicsServer"), node_(node), enabled_(false), topic_prefix_(topic_prefix), desired_pose_(0)
+    : sas::Object("RobotKinematicsServer"),
+      node_(node),
+      enabled_(false),
+      topic_prefix_(topic_prefix),
+      desired_pose_(0),
+      desired_interpolator_speed_(0.0)
 {
     //ROS_INFO_STREAM(ros::this_node::getName() + "::Initializing RobotKinematicsProvider with prefix " + topic_prefix);
     RCLCPP_INFO_STREAM(node_->get_logger(), "::Initializing " + get_class_name() + " with prefix " + topic_prefix);
