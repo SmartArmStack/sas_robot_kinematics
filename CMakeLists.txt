@@ -96,4 +96,9 @@ install(DIRECTORY
 # Scripts Block [END] #
 #######################
 
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_robot_kinematics_client_server test/test_robot_kinematics_client_server.py TIMEOUT 120)
+endif()
+
 ament_package()
