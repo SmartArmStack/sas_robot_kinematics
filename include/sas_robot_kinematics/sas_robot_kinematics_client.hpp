@@ -32,6 +32,7 @@
 #include <sas_core/sas_object.hpp>
 #include <sas_msgs/msg/float64.hpp>
 
+// NOLINTNEXTLINE(google-build-using-namespace): code that includes this header relies on it.
 using namespace DQ_robotics;
 
 namespace sas
@@ -85,19 +86,19 @@ public:
      * @brief Check whether the client is enabled (subscribers/publishers active).
      * @return true if enabled, false otherwise.
      */
-    bool is_enabled() const;
+    [[nodiscard]] bool is_enabled() const;
 
     /**
      * @brief Get the last received robot pose.
      * @return Current pose as a dual quaternion (DQ).
      */
-    DQ get_pose() const;
+    [[nodiscard]] DQ get_pose() const;
 
     /**
      * @brief Get the last received reference frame pose.
      * @return Reference frame as a dual quaternion (DQ).
      */
-    DQ get_reference_frame() const;
+    [[nodiscard]] DQ get_reference_frame() const;
 
     /**
      * @brief Publish a desired pose for the robot.

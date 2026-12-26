@@ -24,7 +24,6 @@
 #include <sas_robot_kinematics/sas_robot_kinematics_server.hpp>
 #include <sas_conversions/sas_conversions.hpp>
 #include <sas_common/sas_common.hpp>
-using std::placeholders::_1;
 
 namespace sas
 {
@@ -66,11 +65,12 @@ RobotKinematicsServer::RobotKinematicsServer(const std::shared_ptr<rclcpp::Node>
 
     //subscriber_desired_pose_ = nodehandle_subscriber.subscribe(topic_prefix + "/set/desired_pose", 1, &RobotKinematicsProvider::_callback_desired_pose, this);
     subscriber_desired_pose_ = node->create_subscription<geometry_msgs::msg::PoseStamped>(
-        topic_prefix + "/set/desired_pose", 1, std::bind(&RobotKinematicsServer::_callback_desired_pose, this, _1));
+        topic_prefix + "/set/desired_pose", 1,
+        [this](const geometry_msgs::msg::PoseStamped& msg) { _callback_desired_pose(msg); });
     //subscriber_desired_interpolator_speed_ = nodehandle_subscriber.subscribe(topic_prefix + "/set/desired_interpolator_speed", 1, &RobotKinematicsProvider::_callback_desired_interpolator_speed, this);
     subscriber_desired_interpolator_speed_ = node->create_subscription<sas_msgs::msg::Float64>(
         topic_prefix + "/set/desired_interpolator_speed", 1,
-        std::bind(&RobotKinematicsServer::_callback_desired_interpolator_speed, this, _1));
+        [this](const sas_msgs::msg::Float64& msg) { _callback_desired_interpolator_speed(msg); });
 }
 
 bool RobotKinematicsServer::is_enabled() const
@@ -84,10 +84,8 @@ DQ RobotKinematicsServer::get_desired_pose() const
     {
         return desired_pose_;
     }
-    else
-    {
-        throw std::runtime_error("::Trying to get_desired_pose of an unitialized " + get_class_name() + "");
-    }
+
+    throw std::runtime_error("::Trying to get_desired_pose of an unitialized " + get_class_name() + "");
 }
 
 double RobotKinematicsServer::get_desired_interpolator_speed() const

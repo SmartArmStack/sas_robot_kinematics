@@ -32,6 +32,7 @@
 #include <sas_core/sas_object.hpp>
 #include <sas_msgs/msg/float64.hpp>
 
+// NOLINTNEXTLINE(google-build-using-namespace): code that includes this header relies on it.
 using namespace DQ_robotics;
 
 namespace sas
@@ -85,19 +86,19 @@ public:
      * @brief Get the most recently received desired pose.
      * @return Desired pose as a dual quaternion (DQ).
      */
-    DQ get_desired_pose() const;
+    [[nodiscard]] DQ get_desired_pose() const;
 
     /**
      * @brief Get the most recently received desired interpolator speed.
      * @return Desired interpolator speed as a double, or 0 while none has been received.
      */
-    double get_desired_interpolator_speed() const;
+    [[nodiscard]] double get_desired_interpolator_speed() const;
 
     /**
      * @brief Check whether the server is enabled (publishers/subscribers active).
      * @return true if enabled, false otherwise.
      */
-    bool is_enabled() const;
+    [[nodiscard]] bool is_enabled() const;
 
     /**
      * @brief Publish the current robot pose.

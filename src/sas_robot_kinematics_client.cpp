@@ -24,7 +24,6 @@
 #include <sas_robot_kinematics/sas_robot_kinematics_client.hpp>
 #include <sas_conversions/sas_conversions.hpp>
 #include <sas_common/sas_common.hpp>
-using std::placeholders::_1;
 
 namespace sas
 {
@@ -73,11 +72,11 @@ RobotKinematicsClient::RobotKinematicsClient(const std::shared_ptr<rclcpp::Node>
 
     //subscriber_pose_ = node_handle_subscriber.subscribe(topic_prefix + "/get/pose", 1, &RobotKinematicsInterface::_callback_pose, this);
     subscriber_pose_ = node->create_subscription<geometry_msgs::msg::PoseStamped>(
-        topic_prefix + "/get/pose", 1, std::bind(&RobotKinematicsClient::_callback_pose, this, _1));
+        topic_prefix + "/get/pose", 1, [this](const geometry_msgs::msg::PoseStamped& msg) { _callback_pose(msg); });
     //subscriber_reference_frame_ = node_handle_subscriber.subscribe(topic_prefix + "/get/reference_frame", 1, &RobotKinematicsInterface::_callback_reference_frame, this);
     subscriber_reference_frame_ = node->create_subscription<geometry_msgs::msg::PoseStamped>(
         topic_prefix + "/get/reference_frame", 1,
-        std::bind(&RobotKinematicsClient::_callback_reference_frame, this, _1));
+        [this](const geometry_msgs::msg::PoseStamped& msg) { _callback_reference_frame(msg); });
 }
 
 bool RobotKinematicsClient::is_enabled() const
@@ -91,10 +90,8 @@ DQ RobotKinematicsClient::get_pose() const
     {
         return pose_;
     }
-    else
-    {
-        throw std::runtime_error("::Trying to get_pose of an unitialized " + get_class_name());
-    }
+
+    throw std::runtime_error("::Trying to get_pose of an unitialized " + get_class_name());
 }
 
 DQ RobotKinematicsClient::get_reference_frame() const
@@ -103,9 +100,8 @@ DQ RobotKinematicsClient::get_reference_frame() const
     {
         return reference_frame_;
     }
-    else
-        throw std::runtime_error("::" + get_class_name() +
-                                 "::get_reference_frame()::trying to get reference frame but uninitialized.");
+    throw std::runtime_error("::" + get_class_name() +
+                             "::get_reference_frame()::trying to get reference frame but uninitialized.");
 }
 
 void RobotKinematicsClient::send_desired_pose(const DQ& desired_pose) const
